@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Lì Xì Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Lì Xì Game</h1>
+  
+  <!-- Teacher Section (now placed before Game Setup) -->
+  <div class="teacher-section">
+    <h2>Add Multiple Questions</h2>
+    <p>Enter questions and answers in this format: <br> 
+      <strong>Question ; Answer</strong> (Each on a new line)
+    </p>
+    <textarea id="bulk-questions" rows="5" placeholder="E.g. 
+What is 2+2?;4
+Capital of France?;Paris"></textarea>
+    <button id="add-multiple-questions-btn">Add Questions</button>
+  </div>
+
+  <hr />
+
+  <!-- Game Setup Section (moved below the Teacher Section) -->
+  <div class="setup-section">
+    <h2>Game Setup</h2>
+
+    <!-- Envelope Count -->
+    <label for="envelope-count-select">Number of envelopes:</label>
+    <select id="envelope-count-select">
+      <option value="10">10</option>
+      <option value="15">15</option>
+      <option value="20" selected>20</option>
+      <option value="25">25</option>
+      <option value="30">30</option>
+    </select>
+    <button id="start-game-btn">Start Game</button>
+
+    <hr />
+
+    <!-- Fun Challenges (Traps) -->
+    <h3>Enable Fun Challenges (Traps):</h3>
+    <input type="checkbox" id="include-sing" />
+    <label for="include-sing">Sing a Song</label><br>
+    <input type="checkbox" id="include-dance" />
+    <label for="include-dance">Dance</label><br>
+    <input type="checkbox" id="include-thut" />
+    <label for="include-thut">Thụt dầu (push-ups/squats)</label>
+
+    <hr />
+
+    <!-- Banknotes Selection -->
+    <h3>Select Reward Banknotes:</h3>
+    <div class="banknotes-section">
+      <input type="checkbox" id="banknote-2k" checked>
+      <label for="banknote-2k">2K</label>
+      
+      <input type="checkbox" id="banknote-5k" checked>
+      <label for="banknote-5k">5K</label>
+      
+      <input type="checkbox" id="banknote-10k" checked>
+      <label for="banknote-10k">10K</label>
+      
+      <input type="checkbox" id="banknote-20k" checked>
+      <label for="banknote-20k">20K</label>
+      
+      <input type="checkbox" id="banknote-50k" checked>
+      <label for="banknote-50k" class="highlight-banknote">50K</label>
+      
+      <input type="checkbox" id="banknote-100k" checked>
+      <label for="banknote-100k" class="highlight-banknote">100K</label>
+      
+      <input type="checkbox" id="banknote-500k" checked>
+      <label for="banknote-500k" class="highlight-banknote">500K</label>
+    </div>
+  </div>
+
+  <hr />
+  
+  <!-- Game Container with Envelope Grid -->
+  <div class="game-container">
+    <h2>Pick an Envelope</h2>
+    <div id="envelope-grid">
+      <!-- Envelopes generated here -->
+    </div>
+  </div>
+  
+  <hr />
+  
+  <!-- Modal/Pop-up -->
+  <div id="question-modal" class="modal">
+    <div class="modal-content">
+      <span id="close-modal" class="close">&times;</span>
+      
+      <h2>Your Reward:</h2>
+      <p id="reward-amount"></p>
+      <button id="show-challenge-btn">Open Envelope</button>
+      
+      <div id="challenge-section" class="hidden">
+        <!-- This header text will change depending on question or challenge -->
+        <h2 id="challenge-header"></h2>
+        <p id="challenge-content"></p>
+
+        <!-- Teacher controls only relevant if it's a question -->
+        <div id="teacher-controls" class="hidden">
+          <button id="show-answer-btn">Show Answer</button>
+          <button id="mark-correct-btn">✅ Correct</button>
+          <button id="mark-incorrect-btn">❌ Incorrect</button>
+        </div>
+        
+        <p id="result-msg" class="hidden"></p>
+      </div>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
